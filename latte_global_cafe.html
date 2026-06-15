@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latte Global Cafe — MVP Colony, Visakhapatnam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  :root {
+    --ink:       #1C120A;
+    --bark:      #3B1F0C;
+    --mahogany:  #6B2E14;
+    --rust:      #A84229;
+    --terracotta:#C4603A;
+    --amber:     #D4872A;
+    --gold:      #E8B94A;
+    --cream:     #F7F0E3;
+    --parchment: #EDE4CE;
+    --linen:     #F9F5EE;
+    --forest:    #1E3D28;
+    --moss:      #2F5438;
+    --sage:      #4A7A55;
+    --fern:      #7AAF84;
+    --mist:      #C8DFC8;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--linen);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:200;
+    background: rgba(28,18,10,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212,135,42,0.15);
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+  }
+  .nav-brand { display:flex; flex-direction:column; gap:1px; }
+  .nav-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; letter-spacing: 1px;
+    color: var(--gold);
+  }
+  .nav-brand-sub {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: rgba(247,240,227,0.4);
+  }
+  .nav-links { display:flex; gap:2rem; list-style:none; align-items:center; }
+  .nav-links a {
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: rgba(247,240,227,0.65); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-reserve {
+    background: linear-gradient(135deg, var(--rust), var(--mahogany));
+    color: var(--cream) !important;
+    padding: 9px 20px; border-radius: 3px;
+    font-weight: 500 !important; opacity: 1 !important;
+  }
+  .nav-reserve:hover { background: var(--terracotta) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh; min-height: 700px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+    padding-bottom: 6rem;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/fc/cb/fb/interior.jpg?w=1400&h=800&s=1');
+    background-size: cover; background-position: center 30%;
+    transform: scale(1.05);
+    transition: transform 8s ease;
+  }
+  .hero-img.loaded { transform: scale(1); }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(28,18,10,0.96) 0%,
+      rgba(28,18,10,0.55) 45%,
+      rgba(28,18,10,0.1) 100%
+    );
+  }
+  .hero-content {
+    position: relative; z-index:2;
+    padding: 0 3rem; max-width: 780px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(212,135,42,0.15);
+    border: 1px solid rgba(212,135,42,0.35);
+    padding: 6px 14px; border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow span {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .hero-eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--fern); flex-shrink:0;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; } 50% { opacity:0.4; }
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px,6vw,72px);
+    font-weight: 300; line-height: 1.05;
+    color: var(--cream); margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--gold);
+    font-weight: 400;
+  }
+  .hero-desc {
+    font-size: 14px; color: rgba(247,240,227,0.6);
+    letter-spacing: 1px; margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+  .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 13px 28px; border: none; border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-gold:hover { background: var(--amber); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(247,240,227,0.35);
+    padding: 13px 28px; border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    position: absolute; bottom: 2.5rem; right: 3rem; z-index: 2;
+    display: flex; gap: 2rem;
+  }
+  .hstat { text-align:right; }
+  .hstat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 600; color: var(--gold); line-height:1;
+  }
+  .hstat-lbl {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(247,240,227,0.4); margin-top: 3px;
+  }
+
+  /* ── CUISINE TICKER ── */
+  .ticker {
+    background: var(--forest);
+    border-top: 1px solid rgba(122,175,132,0.2);
+    border-bottom: 1px solid rgba(122,175,132,0.2);
+    padding: 14px 0; overflow: hidden;
+  }
+  .ticker-inner {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: scroll 22s linear infinite;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 0 28px;
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--mist);
+  }
+  .ticker-item::after {
+    content: '✦';
+    color: var(--fern); font-size: 8px;
+  }
+
+  /* ── PHOTO GRID ── */
+  .photo-section { background: var(--ink); padding: 5rem 3rem; }
+  .photo-section-header { margin-bottom: 2.5rem; }
+  .eyebrow {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px,4vw,44px);
+    font-weight: 300; line-height: 1.1;
+    color: var(--cream);
+  }
+  .section-title em { font-style:italic; color: var(--gold); }
+  .section-title.dark { color: var(--ink); }
+  .section-title.dark em { color: var(--rust); }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    grid-auto-rows: auto;
+  }
+  .photo-cell {
+    overflow: hidden; border-radius: 4px; position: relative;
+    background: var(--bark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-cell img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    transition: transform 0.6s ease;
+    display: block;
+  }
+  .photo-cell:hover img { transform: scale(1.02); }
+  .photo-cell.tall { grid-column: 1 / -1; }
+  .photo-cell-overlay {
+    position: absolute; inset:0;
+    background: linear-gradient(to top, rgba(28,18,10,0.7) 0%, transparent 50%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .photo-cell:hover .photo-cell-overlay { opacity:1; }
+  .photo-cell-label {
+    position: absolute; bottom: 12px; left:14px;
+    font-size: 11px; color: var(--cream); letter-spacing: 1px;
+    opacity:0; transition: opacity 0.3s; text-transform: uppercase;
+  }
+  .photo-cell:hover .photo-cell-label { opacity:1; }
+
+  /* ── ABOUT ── */
+  .about-section {
+    background: var(--parchment);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .about-img-col { position:relative; min-height: 560px; overflow:hidden; display: flex; align-items: center; justify-content: center; background: #fff; }
+  .about-img-col img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    display: block;
+  }
+  .about-img-badge {
+    position: absolute; bottom: 2rem; left: 2rem;
+    background: var(--forest);
+    color: var(--mist);
+    padding: 16px 20px; border-radius: 4px;
+    font-size: 12px; line-height: 1.6;
+  }
+  .about-img-badge strong { display:block; font-size:18px; color:var(--fern); font-family:'Cormorant Garamond',serif; }
+  .about-text-col {
+    padding: 5rem 4rem;
+    display: flex; flex-direction:column; justify-content:center;
+  }
+  .about-text-col p {
+    font-size: 15px; line-height: 1.9;
+    color: #5a3a22; margin-bottom: 1.2rem;
+  }
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-top: 1.5rem;
+  }
+  .feat-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(30,61,40,0.08);
+    border: 1px solid rgba(30,61,40,0.15);
+    padding: 10px 14px; border-radius: 3px;
+  }
+  .feat-pill i { font-size: 16px; color: var(--moss); }
+  .feat-pill span { font-size: 12px; color: var(--forest); font-weight: 500; }
+
+  /* ── MENU ── */
+  /* ───────── MENU SECTION ───────── */
+.menu-section {
+  background: var(--linen);
+  padding: 5rem 3rem;
+}
+
+/* HEADER */
+.menu-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* TABS */
+.menu-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mtab {
+  padding: 8px 18px;
+  border-radius: 2px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid var(--parchment);
+  background: transparent;
+  color: #9a7050;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.mtab.active,
+.mtab:hover {
+  background: var(--mahogany);
+  border-color: var(--mahogany);
+  color: var(--cream);
+}
+
+/* ───────── DEFAULT GRID (ALL OTHER CATEGORIES) ───────── */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+/* CARD */
+.mcard {
+  background: #fff;
+  border: 1px solid var(--parchment);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+.mcard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(59,31,12,0.1);
+}
+
+/* IMAGE (DEFAULT SMALL) */
+.mcard-img {
+  height: 130px;
+  overflow: hidden;
+  background: var(--parchment);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mcard-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mcard-img i {
+  font-size: 48px;
+  color: rgba(255,255,255,0.15);
+}
+
+/* BODY */
+.mcard-body {
+  padding: 14px;
+}
+
+.mcard-cat {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 4px;
+}
+
+.mcard-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+
+.mcard-desc {
+  font-size: 11px;
+  color: #9a7050;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.mcard-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mcard-price {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mahogany);
+}
+
+.mcard-pop {
+  font-size: 9px;
+  background: #FEF5E3;
+  color: var(--amber);
+  padding: 3px 8px;
+  border-radius: 10px;
+  letter-spacing: 0.5px;
+}
+
+/* ───────── CATEGORY COLOR TINTS ───────── */
+.mcard-img.coffee {
+  background: linear-gradient(135deg, #2a1500, #5a3010);
+}
+
+.mcard-img.food {
+  background: linear-gradient(135deg, #1a2e1a, #2f5438);
+}
+
+.mcard-img.dessert {
+  background: linear-gradient(135deg, #3a0a18, #6b1530);
+}
+
+.mcard-img.drinks {
+  background: linear-gradient(135deg, #0a2030, #1a4060);
+}
+
+/* ───────── ONLY "ALL" CATEGORY SPECIAL LAYOUT ───────── */
+.menu-grid:has(.mcard-img.all) {
+  grid-template-columns: repeat(3, 1fr);
+}
+.mcard-img.all{
+  height: 300px;
+  min-height: 260px;
+  background: var(--parchment);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+.mcard-img.all img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+
+  object-position: center;
+  display: block;
+  background: transparent;
+}
+  /* ── AMBIENCE ── */
+  .ambience-section {
+    background: var(--forest);
+    padding: 5rem 3rem;
+    position: relative; overflow:hidden;
+  }
+  .ambience-section::before {
+    content: '';
+    position: absolute; inset:0;
+    background: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/00/80/4c/caption.jpg?w=1400&h=600&s=1') center/cover no-repeat;
+    opacity: 0.12;
+  }
+  .ambience-inner { position:relative; z-index:1; }
+  .ambience-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 3rem;
+  }
+  .amb-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(122,175,132,0.2);
+    border-radius: 4px; padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .amb-card i { font-size: 28px; color: var(--fern); margin-bottom: 12px; display:block; }
+  .amb-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px; color: var(--cream); margin-bottom: 6px; font-weight: 400;
+  }
+  .amb-card p { font-size: 12px; color: var(--mist); line-height: 1.6; opacity: 0.7; }
+
+  /* features strip */
+  .features-strip {
+    background: var(--bark);
+    padding: 2.5rem 3rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr));
+    gap: 16px;
+  }
+  .fstrip-item { text-align: center; }
+  .fstrip-item i { font-size: 20px; color: var(--amber); display:block; margin-bottom: 5px; }
+  .fstrip-item span { font-size: 10px; color: rgba(247,240,227,0.5); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── HOURS & TIMING ── */
+  .timing-section { background: var(--parchment); padding: 5rem 3rem; }
+  .timing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2.5rem; }
+  .hours-table { width:100%; border-collapse:collapse; }
+  .hours-table tr { border-bottom: 1px solid rgba(107,46,20,0.1); }
+  .hours-table td { padding: 10px 0; font-size: 13px; color: #5a3a22; }
+  .hours-table td:last-child { text-align:right; font-weight:500; color: var(--mahogany); }
+  .hours-table tr.today td { color: var(--rust); font-weight: 500; }
+  .hours-note { font-size: 11px; color: #9a7050; margin-top: 12px; }
+  .busy-section h4 { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--ink); margin-bottom:1rem; }
+  .busy-wrapper { display:flex; gap:4px; align-items:flex-end; height:80px; }
+  .bbar { flex:1; border-radius: 2px 2px 0 0; background: var(--amber); min-height:6px; }
+  .bbar.lo { opacity: 0.2; }
+  .bbar.mid { opacity: 0.5; }
+  .bbar.hi { opacity: 0.85; }
+  .bbar.peak { opacity: 1; background: var(--rust); }
+  .bday-row { display:flex; gap:4px; margin-top:6px; }
+  .bday { flex:1; text-align:center; font-size:9px; text-transform:uppercase; letter-spacing:0.5px; color:#9a7050; }
+  .avg-visit {
+    margin-top: 1.5rem; padding: 1rem 1.25rem;
+    background: rgba(30,61,40,0.08); border-radius: 3px;
+    font-size: 13px; color: var(--forest);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .avg-visit i { font-size: 16px; color: var(--moss); }
+
+  /* ── REVIEWS ── */
+  .reviews-section { background: var(--linen); padding: 5rem 3rem; }
+  .reviews-top {
+    display:grid; grid-template-columns: auto 1fr; gap:3rem; align-items:start;
+    margin-bottom: 0;
+  }
+  .big-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 88px; font-weight: 300; line-height:1;
+    color: var(--rust);
+  }
+  .score-sub { font-size: 11px; color: #9a7050; letter-spacing:1px; }
+  .score-stars { font-size: 20px; color: var(--amber); letter-spacing: 2px; margin: 6px 0; }
+  .bars-col { padding-top: 8px; }
+  .rbar-row { display:flex; align-items:center; gap:10px; margin-bottom:7px; }
+  .rbar-label { font-size:12px; color:#9a7050; min-width:18px; text-align:right; }
+  .rbar-track { flex:1; height:5px; background: var(--parchment); border-radius:2px; overflow:hidden; }
+  .rbar-fill { height:100%; border-radius:2px; background: var(--amber); }
+  .rbar-pct { font-size:11px; color:#9a7050; min-width:28px; }
+  .insights-col { }
+  .insight-item {
+    display: flex; align-items:flex-start; gap:8px;
+    font-size: 12px; color: #5a3a22;
+    padding: 7px 0; border-bottom: 1px solid rgba(107,46,20,0.1);
+    line-height: 1.5;
+  }
+  .insight-item i { font-size:14px; margin-top:1px; flex-shrink:0; }
+  .insight-item i.pos { color: var(--moss); }
+  .insight-item i.neg { color: var(--rust); }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap:14px;
+    margin-top: 3rem;
+  }
+  .rcard {
+    background: #fff; border: 1px solid var(--parchment);
+    border-radius: 4px; padding: 1rem;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .rcard-stars { color: var(--amber); font-size: 12px; margin-bottom: 8px; letter-spacing: 0.5px; }
+  .rcard p {
+    font-size: 12px; color: #5a3a22; line-height: 1.5;
+    font-style: italic; margin-bottom: 10px;
+    min-height: 4.5em;
+    overflow: hidden;
+  }
+  .rcard-name { font-size: 11px; color: var(--mahogany); font-weight: 500; letter-spacing: 0.5px; margin-bottom: 3px; }
+  .rcard-source { font-size: 10px; color: #9a7050; }
+
+  /* ── NEARBY ── */
+  /* .nearby-section { background: var(--parchment); padding: 4rem 3rem; }
+  .nearby-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:2rem; }
+  .ncard {
+    background: #fff; border: 1px solid rgba(107,46,20,0.12);
+    border-radius: 4px; padding: 1rem; transition: border-color 0.2s;
+  }
+  .ncard:hover { border-color: var(--amber); }
+  .ncard h5 { font-size:13px; font-weight:500; color:var(--ink); margin-bottom:4px; }
+  .ncard .nm { font-size:11px; color:#9a7050; margin-bottom:3px; }
+  .ncard .nr { font-size:12px; color:var(--amber); } */
+
+  /* ── VISIT ── */
+  .visit-section {
+    background: var(--ink); padding: 5rem 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items:start;
+  }
+  .visit-section .eyebrow { color: var(--amber); }
+  .visit-section .section-title { color: var(--cream); }
+  .info-row { display:flex; gap:14px; margin-bottom:1.5rem; align-items:flex-start; }
+  .info-row i { font-size:17px; color:var(--amber); margin-top:2px; flex-shrink:0; }
+  .info-row strong { display:block; font-size:12px; color:var(--cream); margin-bottom:3px; letter-spacing:0.5px; }
+  .info-row span { font-size:13px; color:#887060; line-height:1.7; }
+ .map-btn{
+    position:relative;
+    width:100%;
+    height:230px;
+    overflow:hidden;
+    border-radius:4px;
+    border:1px solid rgba(232,185,74,.15);
+}
+
+.map-btn iframe{
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+.map-overlay-btn{
+    position:absolute;
+    bottom:15px;
+    left:15px;
+    background:#e8b94a;
+    color:#1a0f08;
+    padding:10px 16px;
+    border-radius:4px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:12px;
+}
+  .map-btn:hover { border-color:var(--gold); background: rgba(212,135,42,0.12); }
+  .map-btn i { font-size:32px; color:var(--amber); }
+  .map-btn span { font-size:12px; color:#887060; }
+  .map-btn .map-sub { font-size:10px; color:#55412f; }
+  .social-btns { display:flex; gap:8px; margin-top:1rem; flex-wrap:wrap; }
+  .sbtn {
+    flex:1; min-width:70px; text-align:center; padding:11px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(247,240,227,0.7);
+    font-size:10px; letter-spacing:1.5px; text-transform:uppercase;
+    text-decoration:none; border-radius:3px; transition:all 0.2s;
+  }
+  .sbtn:hover { border-color:var(--gold); color:var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #100a04;
+    border-top: 1px solid rgba(212,135,42,0.1);
+    padding: 2rem 3rem;
+    display: flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: var(--gold); letter-spacing:1px;
+  }
+  .footer-info { font-size:11px; color:#55412f; line-height:1.7; }
+  .footer-info a { color:#887060; text-decoration:none; }
+  /* Reservation Modal */
+
+.reservation-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    backdrop-filter:blur(6px);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.reservation-modal-content{
+    background:var(--linen);
+    width:100%;
+    max-width:500px;
+    border-radius:8px;
+    padding:30px;
+    position:relative;
+    box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+
+.reservation-modal-content h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:34px;
+    margin-bottom:20px;
+    color:var(--mahogany);
+}
+
+.close-modal{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:30px;
+    cursor:pointer;
+    color:var(--mahogany);
+}
+
+.reservation-modal-content input,
+.reservation-modal-content textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border:1px solid var(--parchment);
+    border-radius:4px;
+    font-family:'DM Sans', sans-serif;
+    font-size:14px;
+}
+
+.reservation-modal-content textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.modal-buttons{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+
+.modal-buttons .btn-gold,
+.modal-buttons .btn-ghost{
+    flex:1;
+    text-align:center;
+}
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width:768px){
+
+  /* NAVIGATION */
+  nav{
+    padding:0 15px;
+    height:60px;
+  }
+
+  .nav-brand-name{
+    font-size:18px;
+  }
+
+  .nav-brand-sub{
+    font-size:8px;
+    letter-spacing:2px;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    padding-bottom:3rem;
+    align-items:center;
+  }
+
+  .hero-content{
+    padding:0 20px;
+    text-align:center;
+    max-width:100%;
+  }
+
+  .hero h1{
+    font-size:clamp(32px, 8vw, 42px);
+    line-height:1.15;
+  }
+
+  .hero-desc{
+    font-size:13px;
+  }
+
+  .hero-actions{
+    justify-content:center;
+    flex-direction:column;
+  }
+
+  .btn-gold,
+  .btn-ghost{
+    width:100%;
+    text-align:center;
+  }
+
+  .hero-stats{
+    display:none;
+  }
+
+  /* SECTIONS */
+  .photo-section,
+  .menu-section,
+  .ambience-section,
+  .timing-section,
+  .reviews-section,
+  .visit-section{
+    padding:clamp(40px, 8vw, 60px) clamp(15px, 5vw, 20px);
+  }
+
+  /* PHOTO GRID */
+  .photo-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(150px, auto);
+    gap: clamp(8px, 2vw, 12px);
+  }
+
+  .photo-cell{
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .photo-cell img{
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+
+  .photo-cell.tall{
+    grid-row: span 2;
+    min-height: 300px;
+  }
+
+  /* REVIEWS */
+  .reviews-top{
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .big-score{
+    font-size: clamp(36px, 10vw, 52px);
+  }
+
+  .reviews-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+    width: 100%;
+    grid-auto-rows: minmax(140px, auto);
+  }
+
+  .reviews-grid .rcard:nth-child(n+5) {
+    display: none;
+  }
+
+  .rcard {
+    padding: 10px;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  /* ABOUT */
+  .about-section{
+    grid-template-columns:1fr;
+  }
+
+  .about-img-col{
+    min-height:280px;
+  }
+
+  .about-text-col{
+    padding:clamp(30px, 6vw, 40px) clamp(15px, 5vw, 20px);
+  }
+
+  .about-features{
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(8px, 2vw, 10px);
+  }
+
+  /* MENU */
+  .menu-header{
+    flex-direction:column;
+    align-items:flex-start;
+    margin-bottom: clamp(15px, 4vw, 20px);
+  }
+
+  .menu-tabs{
+    width:100%;
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    padding-bottom:10px;
+  }
+
+  .mtab{
+    flex-shrink:0;
+    padding: 8px 16px;
+    font-size: 10px;
+  }
+
+  .menu-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(12px, 3vw, 16px);
+  }
+
+  .menu-grid:has(.mcard-img.all) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mcard{
+    min-width: 0;
+  }
+
+  .mcard-img{
+    height: clamp(140px, 30vw, 180px);
+  }
+
+  .mcard-img.all {
+    height: clamp(180px, 40vw, 220px);
+    background: var(--parchment);
+  }
+
+  .mcard-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .mcard-img.all img {
+    object-fit: cover !important;
+  }
+
+  .mcard-name{
+    font-size: clamp(14px, 3vw, 17px);
+  }
+
+  .mcard-desc{
+    font-size: clamp(10px, 2vw, 11px);
+  }
+
+  /* AMBIENCE */
+  .ambience-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(12px, 3vw, 20px);
+    margin-top: clamp(20px, 5vw, 30px);
+  }
+
+  .amb-card {
+    padding: clamp(16px, 4vw, 20px);
+  }
+
+  .amb-card h4 {
+    font-size: clamp(14px, 3vw, 19px);
+  }
+
+  /* FEATURES STRIP */
+  .features-strip{
+    grid-template-columns: repeat(3, 1fr);
+    padding: clamp(20px, 5vw, 30px);
+    gap: clamp(8px, 2vw, 12px);
+  }
+
+  .fstrip-item {
+    padding: clamp(8px, 2vw, 12px);
+  }
+
+  .fstrip-item i {
+    font-size: 16px;
+  }
+
+  .fstrip-item span {
+    font-size: 8px;
+  }
+
+  /* TIMINGS */
+  .timing-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(20px, 5vw, 40px);
+    margin-top: clamp(20px, 5vw, 30px);
+  }
+
+  .hours-table {
+    font-size: clamp(11px, 2vw, 13px);
+  }
+
+  .busy-wrapper {
+    height: clamp(60px, 15vw, 80px);
+  }
+
+  /* REVIEWS */
+  .reviews-top{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(15px, 4vw, 25px);
+    align-items: start;
+    margin-bottom: 0;
+  }
+
+  .big-score{
+    font-size: clamp(40px, 12vw, 70px);
+  }
+
+  .score-sub {
+    font-size: clamp(10px, 2vw, 12px);
+  }
+
+  .bars-col {
+    min-width: 100%;
+  }
+
+  .insights-col {
+    min-width: 100%;
+  }
+
+  .reviews-grid{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(110px, 1fr));
+    gap: clamp(8px, 2vw, 12px);
+    margin-top: clamp(20px, 5vw, 30px);
+    grid-auto-rows: minmax(0, auto);
+  }
+
+  .rcard {
+    padding: clamp(9px, 2vw, 12px);
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .rcard-stars {
+    font-size: clamp(10px, 2vw, 12px);
+  }
+
+  .rcard p {
+    font-size: clamp(10px, 2vw, 12px);
+    line-height: 1.35;
+    min-height: 3.5em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+  }
+
+  /* VISIT */
+  .visit-section{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(20px, 5vw, 40px);
+    align-items: start;
+  }
+
+  .visit-section > div {
+    min-width: 0;
+  }
+
+  .info-row {
+    margin-bottom: clamp(12px, 3vw, 16px);
+  }
+
+  .info-row span {
+    font-size: clamp(12px, 2vw, 13px);
+  }
+
+  .map-btn{
+    height: clamp(200px, 40vw, 280px);
+  }
+
+  /* FOOTER */
+  footer{
+    padding: clamp(20px, 5vw, 25px);
+    flex-direction: column;
+    text-align: left;
+  }
+
+  footer > div {
+    margin-bottom: clamp(10px, 2vw, 15px);
+  }
+
+  .footer-brand {
+    font-size: clamp(14px, 3vw, 18px);
+  }
+
+  .footer-info {
+    font-size: clamp(10px, 2vw, 11px);
+  }
+
+  /* MODAL */
+  .reservation-modal-content{
+    padding: clamp(20px, 5vw, 30px);
+    width: 90vw;
+    max-width: 500px;
+  }
+
+  .modal-buttons{
+    flex-direction:column;
+  }
+
+  .modal-buttons .btn-gold,
+  .modal-buttons .btn-ghost{
+    width:100%;
+  }
+
+  /* GENERAL */
+  body{
+    overflow-x:hidden;
+  }
+
+  img{
+    max-width:100%;
+    height:auto;
+  }
+
+  .section-title{
+    font-size: clamp(24px, 6vw, 36px);
+    line-height:1.2;
+    word-wrap:break-word;
+  }
+}
+
+
+/* EXTRA SMALL DEVICES */
+
+@media (max-width:480px){
+
+  /* HERO */
+  .hero h1{
+    font-size: clamp(28px, 7vw, 34px);
+  }
+
+  .hero-desc{
+    font-size: clamp(11px, 2vw, 12px);
+  }
+
+  .hero-eyebrow{
+    padding: 5px 10px;
+  }
+
+  .hero-eyebrow span{
+    font-size: 8px;
+  }
+
+  /* SECTIONS */
+  .section-title{
+    font-size: clamp(20px, 5vw, 32px);
+  }
+
+  /* PHOTO GRID */
+  .photo-grid{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .photo-cell{
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .photo-cell img{
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+
+  .photo-cell.tall{
+    grid-row: span 2;
+    min-height: 240px;
+  }
+
+  /* MENU */
+  .menu-grid{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .menu-grid:has(.mcard-img.all) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mcard-img{
+    height: 140px;
+  }
+
+  .mcard-img.all {
+    height: 160px;
+  }
+
+  .mcard-name{
+    font-size: clamp(13px, 2.5vw, 16px);
+  }
+
+  .mcard-desc{
+    font-size: 10px;
+  }
+
+  /* AMBIENCE */
+  .ambience-grid{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  /* FEATURES STRIP */
+  .features-strip{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .fstrip-item {
+    padding: 8px;
+  }
+
+  .fstrip-item i {
+    font-size: 14px;
+  }
+
+  .fstrip-item span {
+    font-size: 7px;
+  }
+
+  /* TIMING */
+  .timing-grid{
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .hours-table {
+    font-size: 11px;
+  }
+
+  .busy-wrapper {
+    height: 60px;
+  }
+
+  /* REVIEWS */
+  .reviews-top{
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .big-score{
+    font-size: clamp(36px, 10vw, 52px);
+  }
+
+  .reviews-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+    width: 100%;
+    grid-auto-rows: minmax(140px, auto);
+  }
+
+  .reviews-grid .rcard:nth-child(n+5) {
+    display: none;
+  }
+
+  .rcard {
+    padding: 10px;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .rcard p {
+    font-size: clamp(10px, 2vw, 12px);
+    line-height: 1.35;
+    min-height: 3.8em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    word-break: break-word;
+  }
+
+  /* VISIT */
+  .visit-section{
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .map-btn{
+    height: 240px;
+  }
+
+  .info-row span {
+    font-size: clamp(11px, 2vw, 12px);
+  }
+
+  /* FOOTER */
+  footer{
+    padding: 15px;
+  }
+
+  .footer-brand {
+    font-size: clamp(12px, 2.5vw, 16px);
+  }
+
+  .footer-info {
+    font-size: clamp(9px, 1.8vw, 10px);
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-brand-name">Latte Global</div>
+    <div class="nav-brand-sub">Visakhapatnam</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#ambience">Experience</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#" class="nav-reserve"
+   onclick="openReservationModal(); return false;">
+   Reserve a Table
+</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img" id="heroImg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      <span>Open today · 11 AM – 11 PM</span>
+    </div>
+    <h1>Where Global Cuisine<br>Meets <em>Craft Coffee</em></h1>
+    <p class="hero-desc">Artisan bakes · Global plates · Specialty brews<br>MVP Colony, Visakhapatnam</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-gold">Explore our menu</a>
+      <a href="tel:07286897777" class="btn-ghost">+91 72868 97777</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat">
+      <div class="hstat-num">4.3★</div>
+      <div class="hstat-lbl">Google rating</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num">880+</div>
+      <div class="hstat-lbl">Reviews</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num">₹400–1,200</div>
+      <div class="hstat-lbl">Per person</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker"></div>
+</div>
+
+<!-- PHOTO GRID -->
+<section class="photo-section">
+  <div class="photo-section-header">
+    <div class="eyebrow">Inside Latte Global</div>
+    <h2 class="section-title">The space, <em>up close</em></h2>
+  </div>
+  <div class="photo-grid">
+    <div class="photo-cell" data-label="Dining room">
+      <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/fc/cb/fb/interior.jpg?w=900&h=700&s=1" alt="Latte Global Cafe interior dining room" loading="lazy">
+      <div class="photo-cell-overlay"></div>
+      <div class="photo-cell-label">Dining room</div>
+    </div>
+    <div class="photo-cell" data-label="Exterior">
+      <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/fc/cb/fa/exterior.jpg?w=600&h=400&s=1" alt="Latte Global Cafe exterior" loading="lazy">
+      <div class="photo-cell-overlay"></div>
+      <div class="photo-cell-label">Exterior</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-img-col">
+    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/fc/cb/fb/interior.jpg?w=700&h=700&s=1" alt="Latte Global interior" loading="lazy">
+    <div class="about-img-badge">
+      <strong>#6</strong>
+      Coffee & Tea Spots in Visakhapatnam
+    </div>
+  </div>
+  <div class="about-text-col">
+    <div class="eyebrow">Our story</div>
+    <h2 class="section-title dark">A <em>global table</em><br>in the heart of Vizag</h2>
+    <br>
+    <p>Eye-catching paintings, red and white walls, and lush green arches set the stage at Latte Global — a cafe that's become one of Vizag's most beloved destinations for food lovers and coffee enthusiasts alike.</p>
+    <p>From hand-pulled espressos and artisan bakes to truffle fettuccine, sushi, and slow-grilled meats — we bring the world's flavours to MVP Colony. From birthdays and milestones to everyday moments, we're here for all of it.</p>
+    <p>Our chic ambiance sets the stage for a culinary journey where every dish is a burst of flavour, carefully crafted to delight.</p>
+    <div class="about-features">
+      <div class="feat-pill"><i class="ti ti-coffee"></i><span>Specialty coffee</span></div>
+      <div class="feat-pill"><i class="ti ti-world"></i><span>Global cuisine</span></div>
+      <div class="feat-pill"><i class="ti ti-bread"></i><span>Artisan bakes</span></div>
+      <div class="feat-pill"><i class="ti ti-wifi"></i><span>Free WiFi</span></div>
+      <div class="feat-pill"><i class="ti ti-car"></i><span>Free parking</span></div>
+      <div class="feat-pill"><i class="ti ti-music"></i><span>Live music</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="eyebrow">What we serve</div>
+      <h2 class="section-title dark">Menu <em>highlights</em></h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="mtab active" onclick="filterMenu(this,'all')">All</button>
+        <button class="mtab" onclick="filterMenu(this,'special')">Latte Specials</button>
+      <button class="mtab" onclick="filterMenu(this,'coffee')">Coffee</button>
+      <button class="mtab" onclick="filterMenu(this,'food')">Mains</button>
+      <button class="mtab" onclick="filterMenu(this,'dessert')">Desserts</button>
+      <button class="mtab" onclick="filterMenu(this,'drinks')">Drinks</button>
+    </div>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- AMBIENCE -->
+<section class="ambience-section" id="ambience">
+  <div class="ambience-inner">
+    <div class="eyebrow" style="color:var(--fern);">The experience</div>
+    <h2 class="section-title" style="color:var(--cream);">More than a meal —<br><em>a whole vibe</em></h2>
+    <div class="ambience-grid">
+      <div class="amb-card">
+        <i class="ti ti-car"></i>
+        <h4>Ample parking</h4>
+        <p>Free off-street parking available. Easy access right off MVP Double Road, near Mango Hyundai Showroom.</p>
+      </div>
+      <div class="amb-card">
+        <i class="ti ti-users"></i>
+        <h4>Groups & celebrations</h4>
+        <p>From birthdays to team outings — private dining and group-friendly seating for every occasion.</p>
+      </div>
+      <div class="amb-card">
+        <i class="ti ti-clock"></i>
+        <h4>45 min – 1.5 hrs</h4>
+        <p>The average guest stays 45 minutes to 1.5 hours. Linger over dessert — there's no rush here.</p>
+      </div>
+      <div class="amb-card">
+        <i class="ti ti-armchair"></i>
+        <h4>Indoor & outdoor seating</h4>
+        <p>Comfortable indoor dining with outdoor seating available — lush greens, warm lighting, great views.</p>
+      </div>
+      <div class="amb-card">
+        <i class="ti ti-device-tablet"></i>
+        <h4>Digital payments</h4>
+        <p>All major UPI, cards, and digital wallets accepted. Seamless checkout every time.</p>
+      </div>
+      <div class="amb-card">
+        <i class="ti ti-dog"></i>
+        <h4>Dog friendly</h4>
+        <p>Four-legged friends are welcome too. Because a great cafe should welcome the whole family.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="fstrip-item"><i class="ti ti-wifi"></i><span>Free WiFi</span></div>
+  <div class="fstrip-item"><i class="ti ti-music"></i><span>Live music</span></div>
+  <div class="fstrip-item"><i class="ti ti-baby-carriage"></i><span>Highchairs</span></div>
+  <div class="fstrip-item"><i class="ti ti-accessible"></i><span>Wheelchair access</span></div>
+  <div class="fstrip-item"><i class="ti ti-car"></i><span>Valet parking</span></div>
+  <div class="fstrip-item"><i class="ti ti-motorbike"></i><span>Delivery</span></div>
+  <div class="fstrip-item"><i class="ti ti-shopping-bag"></i><span>Takeout</span></div>
+  <div class="fstrip-item"><i class="ti ti-calendar-event"></i><span>Reservations</span></div>
+</div>
+
+<!-- HOURS -->
+<section class="timing-section">
+  <div class="eyebrow">Plan your visit</div>
+  <h2 class="section-title dark">Hours & <em>busy times</em></h2>
+  <div class="timing-grid">
+    <div>
+      <table class="hours-table">
+        <tr><td>Monday</td><td>11:00 AM – 11:00 PM</td></tr>
+        <tr><td>Tuesday</td><td>11:00 AM – 11:00 PM</td></tr>
+        <tr><td>Wednesday</td><td>11:00 AM – 11:00 PM</td></tr>
+        <tr><td>Thursday</td><td>11:00 AM – 11:00 PM</td></tr>
+        <tr class="today"><td>Friday ✦</td><td>11:00 AM – 11:00 PM</td></tr>
+        <tr><td>Saturday</td><td>11:00 AM – 11:00 PM</td></tr>
+        <tr><td>Sunday</td><td>11:00 AM – 11:00 PM</td></tr>
+      </table>
+      <p class="hours-note">* Hours confirmed by phone call. Happy hour daily 11 AM – 11 PM.</p>
+      <p class="hours-note" style="margin-top:6px;">📞 marketing.lattecafeandkitchen@gmail.com</p>
+    </div>
+    <div class="busy-section">
+      <h4>Typically busy — Friday</h4>
+      <div class="busy-wrapper" id="busyBars"></div>
+      <div class="bday-row" id="busyDays"></div>
+      <div class="avg-visit">
+        <i class="ti ti-clock"></i>
+        Average visit: 45 minutes to 1.5 hours · Currently a little busy
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="eyebrow">What guests say</div>
+  <h2 class="section-title dark"><em>880 reviews</em> on Google</h2>
+  <br>
+  <div class="reviews-top">
+    <div>
+      <div class="big-score">4.3</div>
+      <div class="score-stars">★★★★☆</div>
+      <div class="score-sub">880 Google reviews<br>Reported by 493 guests</div>
+    </div>
+    <div class="bars-col">
+      <div class="rbar-row"><span class="rbar-label">5★</span><div class="rbar-track"><div class="rbar-fill" style="width:52%"></div></div><span class="rbar-pct">52%</span></div>
+      <div class="rbar-row"><span class="rbar-label">4★</span><div class="rbar-track"><div class="rbar-fill" style="width:28%"></div></div><span class="rbar-pct">28%</span></div>
+      <div class="rbar-row"><span class="rbar-label">3★</span><div class="rbar-track"><div class="rbar-fill" style="width:10%"></div></div><span class="rbar-pct">10%</span></div>
+      <div class="rbar-row"><span class="rbar-label">2★</span><div class="rbar-track"><div class="rbar-fill" style="width:5%"></div></div><span class="rbar-pct">5%</span></div>
+      <div class="rbar-row"><span class="rbar-label">1★</span><div class="rbar-track"><div class="rbar-fill" style="width:5%"></div></div><span class="rbar-pct">5%</span></div>
+    </div>
+    <div class="insights-col">
+      <div class="insight-item"><i class="ti ti-thumb-up pos"></i><span>Delicious global cuisine — pizza, sushi, coffee praised across reviews</span></div>
+      <div class="insight-item"><i class="ti ti-thumb-up pos"></i><span>Generous portions consistently noted by guests</span></div>
+      <div class="insight-item"><i class="ti ti-thumb-up pos"></i><span>Pleasant ambiance, aesthetic interiors, ample parking</span></div>
+      <div class="insight-item"><i class="ti ti-alert-circle neg"></i><span>Service can be inattentive at times — summarised by AI</span></div>
+      <div class="insight-item"><i class="ti ti-thumb-up pos"></i><span>Best sushi and dimsums in Visakhapatnam per guests</span></div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="rcard"><div class="rcard-stars">★★★★★</div><p>"Nice place — we ordered grilled fish and Korean bowl. Loved every bite."</p><div class="rcard-name">Google review</div><div class="rcard-source">via Google Maps</div></div>
+    <div class="rcard"><div class="rcard-stars">★★★★★</div><p>"The price was fair for the quality of food and service. Totally worth a visit ✨"</p><div class="rcard-name">Google review</div><div class="rcard-source">via Google Maps</div></div>
+    <div class="rcard"><div class="rcard-stars">★★★★★</div><p>"Absolutely amazing food. Best pizza in the city. The preparation, quality and ambience are top notch."</p><div class="rcard-name">District review</div><div class="rcard-source">via District.in</div></div>
+    <div class="rcard"><div class="rcard-stars">★★★★☆</div><p>"Regarding food quantity and price comparison, it's a bit overly priced — but the quality is undeniable."</p><div class="rcard-name">Google review</div><div class="rcard-source">via Google Maps</div></div>
+    <div class="rcard"><div class="rcard-stars">★★★★★</div><p>"The best, most affordable sushi and dimsums in Visakhapatnam! And the pizzas are just out of the world."</p><div class="rcard-name">TripAdvisor review</div><div class="rcard-source">via TripAdvisor</div></div>
+    <div class="rcard"><div class="rcard-stars">★★★★★</div><p>"Love the food here — we frequent the place 3–4 times a month for Vietnamese coffee, dimsums, sushi and Gao Bao."</p><div class="rcard-name">District review</div><div class="rcard-source">via District.in</div></div>
+  </div>
+</section>
+
+<!-- NEARBY -->
+<section class="nearby-section">
+  <!-- <div class="eyebrow">Around the neighbourhood</div>
+  <h2 class="section-title dark">Other cafes <em>nearby</em></h2>
+  <div class="nearby-grid">
+    <div class="ncard"><h5>Have It Vizag</h5><div class="nm">Cafe · ₹200–400 · Open</div><div class="nr">★ 4.9 (80 reviews)</div></div>
+    <div class="ncard"><h5>Zero The Resto Cafe</h5><div class="nm">Cafe · ₹200–400 · Open</div><div class="nr">★ 4.1 (750 reviews)</div></div>
+    <div class="ncard"><h5>The Chocolate Room</h5><div class="nm">Cafe & Bistro · ₹200–600 · Open</div><div class="nr">★ 4.7 (988 reviews)</div></div>
+    <div class="ncard"><h5>Cafooze Restro Cafe</h5><div class="nm">Coffee shop · ₹200–600 · Open</div><div class="nr">★ 4.3 (718 reviews)</div></div>
+    <div class="ncard"><h5>Café Coffee Day</h5><div class="nm">Cafe · ₹200–400 · Open</div><div class="nr">★ 4.1 (1.7k reviews)</div></div>
+    <div class="ncard"><h5>IT'S TIME TO COFFEE</h5><div class="nm">Coffee shop · Open</div><div class="nr">★ 4.3 (14 reviews)</div></div>
+    <div class="ncard"><h5>Millee Box Kitchen</h5><div class="nm">Breakfast · ₹1–200 · Open</div><div class="nr">★ 4.9 (27 reviews)</div></div>
+    <div class="ncard"><h5>Café Delite</h5><div class="nm">Cafe · Madhuravada · Open</div><div class="nr">★ 4.1 (44 reviews)</div></div>
+  </div>
+</section> -->
+
+<!-- VISIT -->
+<section class="visit-section" id="visit">
+  <div>
+    <div class="eyebrow">Find us</div>
+    <h2 class="section-title">Come <em>visit</em></h2>
+    <br>
+    <div class="info-row"><i class="ti ti-clock"></i><div><strong>Hours</strong><span>Open daily, 11 AM – 11 PM<br>Confirmed by phone call</span></div></div>
+    <div class="info-row"><i class="ti ti-map-pin"></i><div><strong>Address</strong><span>MVP Double Rd, near Mango Hyundai Showroom,<br>Sector 10, MVP Colony,<br>Visakhapatnam, Andhra Pradesh 530017</span></div></div>
+    <div class="info-row"><i class="ti ti-phone"></i><div><strong>Phone</strong><span>+91 72868 97777</span></div></div>
+    <div class="info-row"><i class="ti ti-mail"></i><div><strong>Email</strong><span>marketing.lattecafeandkitchen@gmail.com</span></div></div>
+    <div class="info-row"><i class="ti ti-currency-rupee"></i><div><strong>Price range</strong><span>₹400 – ₹1,200 per person<br>Reported by 493 guests · ₹1,200 for two (Zomato)</span></div></div>
+    <div class="info-row"><i class="ti ti-brand-instagram"></i><div><strong>Instagram</strong><span>@latteglobalcafe.vizag · 1,300+ followers</span></div></div>
+  </div>
+  <div>
+  <div class="map-btn">
+
+  <iframe
+    src="https://maps.google.com/maps?q=Latte%20Global%20Cafe%20Visakhapatnam&t=&z=15&ie=UTF8&iwloc=&output=embed"
+    loading="lazy">
+  </iframe>
+
+  <a
+    href="https://maps.google.com/?q=Latte+Global+Cafe+Visakhapatnam"
+    target="_blank"
+    class="map-overlay-btn">
+    Open in Google Maps
+  </a>
+
+</div>
+    <div class="social-btns">
+      <a href="tel:07286897777" class="btn-gold" style="font-size:11px; padding:11px; text-align:center; flex:1; letter-spacing:1px; border-radius:3px;">Call now</a>
+      <a href="https://www.zomato.com/visakhapatnam/latte-cafe-and-kitchen-mvp-colony-vizag" target="_blank" class="sbtn">Zomato</a>
+      <a href="https://www.instagram.com/latteglobalcafe.vizag" target="_blank" class="sbtn">Instagram</a>
+      <a href="https://www.justdial.com/Visakhapatnam/Latte-Cafe-Kitchen" target="_blank" class="sbtn">JustDial</a>
+    </div>
+    <div style="margin-top:1.5rem; padding:1.25rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:4px;">
+      <div style="font-size:10px; color:#55412f; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px;">Also listed on</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <span style="font-size:12px; color:#887060;">Google Maps ·</span>
+        <span style="font-size:12px; color:#887060;">Zomato ·</span>
+        <span style="font-size:12px; color:#887060;">JustDial ·</span>
+        <span style="font-size:12px; color:#887060;">TripAdvisor ·</span>
+        <span style="font-size:12px; color:#887060;">District.in</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-brand">Latte Global Cafe</div>
+    <div class="footer-info">MVP Colony, Visakhapatnam, AP 530017 · Open 11 AM – 11 PM daily</div>
+  </div>
+  <div class="footer-info" style="text-align:right;">
+    Where global cuisine meets craft specialty coffee<br>
+    +91 72868 97777 · @latteglobalcafe.vizag
+  </div>
+</footer>
+<div id="reservationModal" class="reservation-modal">
+
+  <div class="reservation-modal-content">
+
+    <span class="close-modal"
+          onclick="closeReservationModal()">
+      &times;
+    </span>
+
+    <h2>Reserve a Table</h2>
+
+    <form id="reservationForm">
+
+      <input
+        type="text"
+        id="guestName"
+        placeholder="Your Name"
+        required>
+
+      <input
+        type="tel"
+        id="guestPhone"
+        placeholder="Phone Number"
+        required>
+
+      <input
+        type="date"
+        id="guestDate"
+        required>
+
+      <input
+        type="time"
+        id="guestTime"
+        required>
+
+      <input
+        type="number"
+        id="guestCount"
+        placeholder="Number of Guests"
+        required>
+
+      <textarea
+        id="guestNotes"
+        placeholder="Special Requests"></textarea>
+
+      <div class="modal-buttons">
+        <button type="submit" class="btn-gold">
+          Reserve via WhatsApp
+        </button>
+
+        <button
+          type="button"
+          class="btn-ghost"
+          onclick="closeReservationModal()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+
+<script>
+  // Hero image ken burns
+  document.getElementById('heroImg').classList.add('loaded');
+
+  // Ticker
+  const cuisines = ['Andhra','North Indian','Middle Eastern','Pizza','Sushi','Korean','Global Plates','Craft Coffee','Artisan Bakes','Vietnamese Coffee','Dimsums','Continental','European','Mexican','Arabic','Pad Thai','Gao Bao','Truffle Pasta'];
+  const t = document.getElementById('ticker');
+  const set = cuisines.map(c => `<span class="ticker-item">${c}</span>`).join('');
+  t.innerHTML = set + set;
+
+  // Menu data
+const items = [
+{
+name:'Coffee Menu',
+cat:'all',
+img:'latte.avif',
+desc:'Explore our specialty coffees & lattes',
+price:''
+},
+
+{
+name:'Food Menu',
+cat:'all',
+img:'latte2.avif',
+desc:'Wood fired pizzas, mains & global cuisine',
+price:''
+},
+
+{
+name:'Dessert Menu',
+cat:'all',
+img:'latte3.avif',
+desc:'Cakes, cheesecakes & sweet treats',
+price:''
+},
+
+/* =========================
+   LATTE SPECIALS (WITH IMAGES)
+========================= */
+
+{
+name:'Vietnamese Coffee',
+cat:'special',
+img:'https://images.unsplash.com/photo-1511920170033-f8396924c348',
+desc:'Signature strong Vietnamese-style coffee',
+price:'₹240',
+pop:true
+},
+
+{
+name:'Spanish Latte',
+cat:'special',
+img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085',
+desc:'Espresso with condensed milk',
+price:'₹260',
+pop:true
+},
+
+{
+name:'Hazelnut Latte',
+cat:'special',
+img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93',
+desc:'Creamy latte infused with hazelnut',
+price:'₹280',
+pop:true
+},
+
+{
+name:'Caramel Latte',
+cat:'special',
+img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735',
+desc:'Rich espresso with caramel drizzle',
+price:'₹280',
+pop:true
+},
+
+{
+name:'Mocha Latte',
+cat:'special',
+img:'https://images.unsplash.com/photo-1497636577773-f1231844b336',
+desc:'Coffee blended with dark chocolate',
+price:'₹290',
+pop:true
+},
+
+/* =========================
+   COFFEE
+========================= */
+
+{
+name:'Cappuccino Latte',
+cat:'coffee',
+desc:'House espresso with velvety steamed milk',
+price:'₹220',
+pop:true
+},
+
+{
+name:'Hot Chocolate',
+cat:'coffee',
+desc:'Rich Belgian dark chocolate',
+price:'₹200'
+},
+
+{
+name:'Coffee Beans',
+cat:'coffee',
+desc:'House roasted single-origin beans',
+price:'₹350'
+},
+
+/* =========================
+   WOOD FIRE PIZZA
+========================= */
+
+{
+name:'Margherita',
+cat:'food',
+desc:'Tangy tomato sauce, basil & parmesan',
+price:'₹455',
+pop:true
+},
+
+{
+name:'Sun-Dried Margherita',
+cat:'food',
+desc:'Sun-dried tomatoes, basil & mozzarella',
+price:'₹495'
+},
+
+{
+name:'Mushroom & Cheese',
+cat:'food',
+desc:'Wild mushroom, parmesan & truffle cream',
+price:'₹495'
+},
+
+{
+name:'Spiced Cottage Cheese',
+cat:'food',
+desc:'Paneer, bell pepper & paprika',
+price:'₹495'
+},
+
+{
+name:'Exotic Veg',
+cat:'food',
+desc:'Zucchini, mushroom, feta cheese',
+price:'₹525'
+},
+
+{
+name:'Four Cheese',
+cat:'food',
+desc:'Mozzarella, parmesan, cheddar & blue cheese',
+price:'₹545'
+},
+
+{
+name:'Cock-O-Doodle',
+cat:'food',
+desc:'BBQ chicken, jalapeno & onion',
+price:'₹525'
+},
+
+{
+name:'Peri Peri Chicken Pizza',
+cat:'food',
+desc:'Spicy chicken, paprika & rocket leaves',
+price:'₹525'
+},
+
+{
+name:'Chicken Pepperoni',
+cat:'food',
+desc:'Pepperoni with mozzarella cheese',
+price:'₹545'
+},
+
+{
+name:'Smoke Chicken Paprika',
+cat:'food',
+desc:'Smoked chicken slices & paprika',
+price:'₹545'
+},
+
+{
+name:'Chicken Ham & Sausage',
+cat:'food',
+desc:'Chicken ham with crumbled sausage',
+price:'₹545'
+},
+
+/* =========================
+   MAINS
+========================= */
+
+{
+name:'Stroganoff',
+cat:'food',
+desc:'Quinoa pilaf with mushroom & broccoli',
+price:'₹485'
+},
+
+{
+name:'Grilled Cottage Cheese',
+cat:'food',
+desc:'Paneer with mashed potato & vegetables',
+price:'₹455'
+},
+
+{
+name:'Green Curry Jasmine Rice',
+cat:'food',
+desc:'Thai green curry with jasmine rice',
+price:'₹525'
+},
+
+{
+name:'Grilled Chicken',
+cat:'food',
+desc:'Chicken breast with mash potato',
+price:'₹495'
+},
+
+{
+name:'Grilled Fish',
+cat:'food',
+desc:'Fish with lemon butter sauce',
+price:'₹495'
+},
+
+{
+name:'Chicken & Broccoli Stroganoff',
+cat:'food',
+desc:'Chicken, broccoli & almond dressing',
+price:'₹525'
+},
+
+{
+name:'Grilled Prawn',
+cat:'food',
+desc:'Butter grilled prawns',
+price:'₹625'
+},
+
+{
+name:'Red Curry Jasmine Rice',
+cat:'food',
+desc:'Thai red curry with jasmine rice',
+price:'₹595'
+},
+
+{
+name:'Yellow Curry Jasmine Rice',
+cat:'food',
+desc:'Turmeric coconut curry with rice',
+price:'₹625'
+},
+
+/* =========================
+   AROUND THE WORLD
+========================= */
+
+{
+name:'Chicken Nachos',
+cat:'food',
+desc:'Creamy chicken bits & cheddar cheese',
+price:'₹395'
+},
+
+{
+name:'Chicken Wings',
+cat:'food',
+desc:'BBQ, Peri Peri, Butter Garlic or Asian Zing',
+price:'₹445',
+pop:true
+},
+
+{
+name:'Hummus Beh Chicken',
+cat:'food',
+desc:'Chicken served with hummus & pita',
+price:'₹465'
+},
+
+{
+name:'Hummus Beh Lahm',
+cat:'food',
+desc:'Lamb served with hummus & pita',
+price:'₹545'
+},
+
+{
+name:'Crispy Chicken Strips',
+cat:'food',
+desc:'Golden chicken strips with ranch',
+price:'₹445'
+},
+
+{
+name:'Indonesian Teriyaki Satay',
+cat:'food',
+desc:'Chicken satay with teriyaki sauce',
+price:'₹445'
+},
+
+{
+name:'Lebanese Shish Tawook',
+cat:'food',
+desc:'Arabic grilled chicken with hummus',
+price:'₹465'
+},
+
+{
+name:'Korean Chicken Drumsticks',
+cat:'food',
+desc:'Gochujang glazed drumsticks',
+price:'₹545'
+},
+
+{
+name:'Prawn Al Ajilo',
+cat:'food',
+desc:'Garlic olive oil prawns',
+price:'₹625'
+},
+
+/* =========================
+   DESSERTS
+========================= */
+
+{
+name:'Tiramisu',
+cat:'dessert',
+desc:'Classic Italian tiramisu',
+price:'₹320'
+},
+
+{
+name:'Cheesecake',
+cat:'dessert',
+desc:'Creamy baked cheesecake',
+price:'₹340'
+},
+
+{
+name:'Brownie With Ice Cream',
+cat:'dessert',
+desc:'Warm brownie served with vanilla scoop',
+price:'₹280'
+},
+
+/* =========================
+   DRINKS
+========================= */
+
+{
+name:'Fruit Punch',
+cat:'drinks',
+desc:'Fresh fruit blend',
+price:'₹180'
+},
+
+{
+name:'Smoothie Bowl',
+cat:'drinks',
+desc:'Acai smoothie bowl',
+price:'₹350'
+},
+
+{
+name:'Fresh Lime Soda',
+cat:'drinks',
+desc:'Sweet / Salt / Mixed',
+price:'₹120'
+}
+
+];
+
+  function filterMenu(btn, cat) {
+    document.querySelectorAll('.mtab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const list = cat === 'all'
+  ? items.filter(i => i.cat === 'all')
+  : items.filter(i => i.cat === cat);
+    document.getElementById('menuGrid').innerHTML = 
+    list.map(i => `
+<div class="mcard">
+
+  <div class="mcard-img ${i.cat}">
+    ${
+      i.img
+      ? `<img src="${i.img}">`
+      : `<i class="ti ${i.icon || 'ti-tools-kitchen-2'}"></i>`
+    }
+  </div>
+
+  <div class="mcard-body">
+    <div class="mcard-cat">${i.cat}</div>
+    <div class="mcard-name">${i.name}</div>
+    <div class="mcard-desc">${i.desc}</div>
+  </div>
+
+</div>
+`).join('');
+  }
+  filterMenu(document.querySelector('.mtab'), 'all');
+
+  // Busy bars
+  const labels = ['11a','12','1p','2','3','4','5','6','7','8','9','10','11'];
+  const heights = [15,25,40,55,35,30,45,65,80,90,75,60,40];
+  const bw = document.getElementById('busyBars');
+  heights.forEach(h => {
+    const b = document.createElement('div');
+    const cls = h >= 80 ? 'peak' : h >= 55 ? 'hi' : h >= 35 ? 'mid' : 'lo';
+    b.className = `bbar ${cls}`;
+    b.style.height = Math.round(h * 0.9) + 'px';
+    bw.appendChild(b);
+  });
+  const bd = document.getElementById('busyDays');
+  ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(d => {
+    const el = document.createElement('div'); el.className = 'bday'; el.textContent = d; bd.appendChild(el);
+  });
+ 
+function openReservationModal() {
+    document.getElementById('reservationModal').style.display = 'flex';
+}
+
+function closeReservationModal() {
+    document.getElementById('reservationModal').style.display = 'none';
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  const form = document.getElementById('reservationForm');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('guestName').value;
+    const phone = document.getElementById('guestPhone').value;
+    const date = document.getElementById('guestDate').value;
+    const time = document.getElementById('guestTime').value;
+    const guests = document.getElementById('guestCount').value;
+    const notes = document.getElementById('guestNotes').value;
+
+    const message =
+`🍽️ Latte Global Table Reservation
+
+Name: ${name}
+Phone: ${phone}
+Date: ${date}
+Time: ${time}
+Guests: ${guests}
+
+Special Requests:
+${notes}`;
+
+    window.open(
+      `https://wa.me/917286897777?text=${encodeURIComponent(message)}`,
+      '_blank'
+    );
+
+    alert("Reservation sent to WhatsApp!");
+
+    form.reset();
+    closeReservationModal();
+  });
+
+});
+  
+</script>
+</body>
+</html>
